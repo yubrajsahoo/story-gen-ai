@@ -1,0 +1,17 @@
+springdotenv:
+  filename: .env
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/storygendb;AUTO_SERVER=TRUE
+    username: ${DEV_DB_USERNAME}
+    password: ${DEV_DB_PASSWORD}
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    hibernate:
+      ddl-auto: update
