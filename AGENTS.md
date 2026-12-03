@@ -21,10 +21,9 @@ To stay fast and token-efficient, **do not scan the entire repository on every t
 1. **Plan** ([`.ai/agents/planner.md`](.ai/agents/planner.md)) — Break task into small steps, target files, and test cases -> write `planner.md` -> **stop & wait for user approval**.
 2. **Implementation** ([`.ai/agents/implimentor.md`](.ai/agents/implimentor.md)) — Implement minimal changes + tests; update `.ai/project-context.md` (and `README.md` if stack/setup changes) -> write `implimentor.md` -> **stop & wait for user approval**.
 3. **Test** ([`.ai/agents/tester.md`](.ai/agents/tester.md)) — Run verification/test commands -> write `tester.md` -> **stop & wait for user approval**.
-4. **Review** ([`.ai/agents/reviewer.md`](.ai/agents/reviewer.md)) — Review the diff for correctness, security, tests, and context sync -> write `reviewer.md` -> **stop & wait for user approval**.
+4. **Review** ([`.ai/agents/reviewer.md`](.ai/agents/reviewer.md)) — Mandatory for **every implementation**, after **Test** passes properly: review the code diff and `tester.md` results for correctness, security, tests, and context sync -> write `reviewer.md` -> **stop & wait for user approval**.
 
-> **Gate Rule**: Never auto-advance to the next step. Always share the generated report path + brief summary and wait for the user to review and explicitly allow the next step.
-> **Pre-Commit Auto-Review**: Before running any `git commit`, automatically run the **Reviewer** agent ([`.ai/agents/reviewer.md`](.ai/agents/reviewer.md)) on the staged/pending diff and prepare `reviewer.md` under `.ai/reports/<taskname>-<unique-id>/` (cleaning old reports first if running standalone as `pre-commit-<unique-id>`). Never commit until the report is `APPROVE` and reviewed/approved by the user.
+> **Gate Rule**: Never auto-advance to the next step. Always share the generated report path + brief summary and wait for the user to review and explicitly allow the next step. No separate review is required during `git commit`.
 
 ---
 
