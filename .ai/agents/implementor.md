@@ -11,6 +11,7 @@
 - Keep changes minimal and focused on the current task.
 - Never hardcode secrets or API keys; use env vars and `.env.example`.
 - **Javadoc Standard**: Add proper Javadoc comments on all Java classes, interfaces, enums, records, and `public`/`protected` methods (including `@param`, `@return`, and `@throws` tags where applicable).
+- **Business-Layer Interface Convention**: Across **every business layer** (e.g., services, domain services, AI/external business clients, use-cases, managers, orchestrators—excluding pure entities/DTOs, Spring Data repositories, controllers, and `@Configuration` classes), define a public contract interface in `<layer>/<Name>.java` (e.g., `service/<Name>Service.java`) and its Spring bean implementation (`@Service` / `@Component`) in `<layer>/impl/<Name>Impl.java` (e.g., `service/impl/<Name>ServiceImpl.java`) implementing `<Name>`. Callers (controllers, other business components) and tests must inject the `<Name>` interface rather than `<Name>Impl`. Use `@Override` on implemented methods and write Javadoc on both `<Name>` interface and `<Name>Impl` types, constructors, and `public`/`protected` methods (without skipping implemented methods).
 - **Tests & Verification Boundary**: Write or update unit/integration tests alongside code changes, and run **only** compile or targeted smoke checks in Step 2 (defer full `clean verify`, JaCoCo, Pitest, and Sonar gates to Step 3 `tester`).
 
 ## Mandatory Post-Implementation Updates
