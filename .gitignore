@@ -14,3 +14,11 @@ out/
 .DS_Store
 Thumbs.db
 /.idea/
+
+# Local databases & analysis caches
+*.mv.db
+*.trace.db
+*.lock.db
+story-gen-api/data/
+.sonar/
+

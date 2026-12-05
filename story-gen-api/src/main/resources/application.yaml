@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: story-gen-api
+  profiles:
+    default: dev
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  jpa:
+    open-in-view: false
+
