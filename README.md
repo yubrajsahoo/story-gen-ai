@@ -43,7 +43,7 @@ story-gen-ai/
 │       └── test/             # unit/ (mocked via @MockitoBean) & integration/ (no mocks)
 └── .ai/
     ├── project-context.md    # Living context index updated with every implementation
-    ├── agents/               # Role guides: planner.md, implimentor.md, tester.md, reviewer.md
+    ├── agents/               # Role guides: planner.md, implementor.md, tester.md, reviewer.md
     ├── memories/             # Local gitignored agent memories
     └── reports/              # Local gitignored per-task agent reports
 ```

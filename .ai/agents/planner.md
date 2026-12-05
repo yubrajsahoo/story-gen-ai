@@ -14,7 +14,8 @@
 - **Test Plan**: Checks/tests to verify the changes.
 
 ## Report & Memory
-- **Auto-Cleanup**: Delete all existing entries inside `.ai/reports/` before creating `.ai/reports/<taskname>-<unique-id>/`.
-- Write report to `.ai/reports/<taskname>-<unique-id>/planner.md`.
-- **Gate**: Present report to user and wait for explicit approval before starting **Implementation**.
-- Save reusable decisions to `.ai/memories/planner.md`.
+- **Task ID & Folder**: Use deterministic format `.ai/reports/<taskname>-YYYYMMDD-HHmm/`.
+- **Safe Auto-Cleanup**: Before creating the new report folder, delete **only completed** report folders (those containing `reviewer.md`). Preserve any in-progress folders (missing `reviewer.md`) unless the user explicitly approves cleanup.
+- Write report to `.ai/reports/<taskname>-YYYYMMDD-HHmm/planner.md`.
+- **Gate**: Present report path and summary to the user and wait for explicit approval before starting **Implementation**.
+- Save reusable planning decisions to `.ai/memories/planner.md`.
